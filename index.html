@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Cumpleaños Cielo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="inicio" class="pantalla activa">
+    <div class="contenido-inicio">
+      <h1>Para Cielo 💜</h1>
+      <p>Tengo algo muy especial para ti...</p>
+      <button id="btnAbrir">Abrir sorpresa ✨</button>
+    </div>
+  </div>
+
+  <div id="carga" class="pantalla">
+    <div class="loader"></div>
+    <p>Preparando tu sorpresa...</p>
+  </div>
+
+  <div id="sorpresa" class="pantalla">
+    <div class="estrellas"></div>
+
+    <div class="globos">
+      <div class="globo globo1"></div>
+      <div class="globo globo2"></div>
+      <div class="globo globo3"></div>
+    </div>
+
+    <div class="contenido">
+      <h1 class="titulo">¡Feliz Cumpleaños, Cielo! 🎂</h1>
+      <p class="edad">Hoy cumples 19 años ✨</p>
+
+      <div class="ramo-animado">
+  <svg viewBox="0 0 400 500" class="svg-ramo">
+    <defs>
+      <!-- Gradientes del Ramo -->
+      <linearGradient id="petaloGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ff66cc"/>
+        <stop offset="50%" stop-color="#e60073"/>
+        <stop offset="100%" stop-color="#99004d"/>
+      </linearGradient>
+      <linearGradient id="petaloGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ff99dd"/>
+        <stop offset="100%" stop-color="#cc0066"/>
+      </linearGradient>
+      <linearGradient id="talloGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#8ce66b"/>
+        <stop offset="100%" stop-color="#2d7319"/>
+      </linearGradient>
+      <linearGradient id="papelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fcedd9"/>
+        <stop offset="100%" stop-color="#e3caa1"/>
+      </linearGradient>
+      <linearGradient id="cintaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#ffb3da"/>
+        <stop offset="100%" stop-color="#e66baf"/>
+      </linearGradient>
+      <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="3" result="blur" />
+        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+      </filter>
+    </defs>
+
+    <!-- TALLOS -->
+    <g class="tallos">
+      <path class="tallo t1" d="M 200 380 Q 180 260 130 200" stroke="url(#talloGrad)" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path class="tallo t2" d="M 200 380 Q 190 240 165 140" stroke="url(#talloGrad)" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path class="tallo t3" d="M 200 380 Q 200 240 200 110" stroke="url(#talloGrad)" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path class="tallo t4" d="M 200 380 Q 210 240 235 140" stroke="url(#talloGrad)" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path class="tallo t5" d="M 200 380 Q 220 260 270 200" stroke="url(#talloGrad)" stroke-width="7" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- HOJAS -->
+    <g class="hojas">
+      <path class="hoja h1" d="M 185 300 Q 130 270 120 220 Q 160 250 180 280 Z" fill="#439b31"/>
+      <path class="hoja h2" d="M 215 300 Q 270 270 280 220 Q 240 250 220 280 Z" fill="#3a8a29"/>
+      <path class="hoja h3" d="M 195 270 Q 150 210 145 160 Q 175 200 190 250 Z" fill="#4eb838"/>
+      <path class="hoja h4" d="M 205 270 Q 250 210 255 160 Q 225 200 210 250 Z" fill="#439b31"/>
+    </g>
+
+    <!-- PAPEL DE ENVOLTORIO -->
+    <g class="envoltorio">
+      <path d="M 130 420 L 110 320 Q 200 350 290 320 L 270 420 Q 200 450 130 420 Z" fill="url(#papelGrad)"/>
+      <path d="M 120 330 L 70 250 Q 200 300 330 250 L 280 330 Q 200 360 120 330 Z" fill="#f7e1bf" opacity="0.95"/>
+    </g>
+
+    <!-- CINTA / LAZO -->
+    <g class="lazo">
+      <path d="M 175 365 Q 200 375 225 365 Q 220 385 200 388 Q 180 385 175 365 Z" fill="url(#cintaGrad)"/>
+      <path d="M 200 375 C 160 350 140 385 190 380 Z" fill="url(#cintaGrad)"/>
+      <path d="M 200 375 C 240 350 260 385 210 380 Z" fill="url(#cintaGrad)"/>
+      <path d="M 195 382 Q 170 420 160 440 Q 180 430 198 385 Z" fill="#e66baf"/>
+      <path d="M 205 382 Q 230 420 240 440 Q 220 430 202 385 Z" fill="#d45398"/>
+    </g>
+
+    <!-- TULIPANES (COMPLETOS) -->
+    <!-- Flor 1 -->
+    <g class="flor f1" filter="url(#glow)">
+      <path d="M 130 200 C 100 180 105 145 130 135 C 155 145 160 180 130 200 Z" fill="url(#petaloGrad1)"/>
+      <path d="M 130 200 C 110 185 100 150 120 138 C 130 155 130 180 130 200 Z" fill="url(#petaloGrad2)"/>
+      <path d="M 130 200 C 150 185 160 150 140 138 C 130 155 130 180 130 200 Z" fill="url(#petaloGrad2)"/>
+      <path d="M 130 200 C 118 185 115 152 130 142 C 145 152 142 185 130 200 Z" fill="#ffb3ec"/>
+    </g>
+
+    <!-- Flor 2 -->
+    <g class="flor f2" filter="url(#glow)">
+      <path d="M 165 140 C 135 120 140 85 165 75 C 190 85 195 120 165 140 Z" fill="url(#petaloGrad1)"/>
+      <path d="M 165 140 C 145 125 135 90 155 78 C 165 95 165 120 165 140 Z" fill="url(#petaloGrad2)"/>
+      <path d="M 165 140 C 185 125 195 90 175 78 C 165 95 165 120 165 140 Z" fill="url(#petaloGrad2)"/>
+      <path d="M 165 140 C 153 125 150 92 165 82 C 180 92 177 125 165 140 Z" fill="#ffcce6"/>
+    </g>
+
+    <!-- Flor 3 (Centro) -->
+    <g class="flor f3" filter="url(#glow)">
+      <path d="M 200 110 C 165 88 170 48 200 38 C 230 48 235 88 200 110 Z" fill="url(#petaloGrad1)"/>
+      <path d="M 200 110 C 175 92 165 52 188 42 C 200 62 200 90 200 110 Z" fill="url(#petaloGrad2)"/>
+      <path d="M 200 110 C 225 92 235 52 212 42 C 200 62 200 90 200 110 Z" fill="url(#petaloGrad2)"/>
+      <path d="M 200 110 C 185 92 182 54 200 44 C 218 54 215 92 200 110 Z" fill="#ffe0f5"/>
+    </g>
+
+    <!-- Flor 4 -->
+    <g class="flor f4" filter="url(#glow)">
+      <path d="M 235 140 C 205 120 210 85 235 75 C 260 85 265 120 235 140 Z" fill="url(#petaloGrad1)"/>
+      <path d="M 235 140 C 215 125 205 90 225 78 C 235 95 235 120 235 140 Z" fill="url(#petaloGrad2)"/>
+      <path d="M 235 140 C 255 125 265 90 245 78 C 235 95 235 120 235 140 Z" fill="url(#petaloGrad2)"/>
+      <path d="M 235 140 C 223 125 220 92 235 82 C 250 92 247 125 235 140 Z" fill="#ffcce6"/>
+    </g>
+
+    <!-- Flor 5 -->
+    <g class="flor f5" filter="url(#glow)">
+      <path d="M 270 200 C 240 180 245 145 270 135 C 295 145 300 180 270 200 Z" fill="url(#petaloGrad1)"/>
+      <path d="M 270 200 C 250 185 240 150 260 138 C 270 155 270 180 270 200 Z" fill="url(#petaloGrad2)"/>
+      <path d="M 270 200 C 290 185 300 150 280 138 C 270 155 270 180 270 200 Z" fill="url(#petaloGrad2)"/>
+      <path d="M 270 200 C 258 185 255 152 270 142 C 285 152 282 185 270 200 Z" fill="#ffb3ec"/>
+    </g>
+
+    <!-- DESTELLOS -->
+    <g class="chispas">
+      <circle cx="130" cy="110" r="3" fill="#ffffff" class="chispa c1"/>
+      <circle cx="270" cy="110" r="2.5" fill="#ffd9fa" class="chispa c2"/>
+      <circle cx="200" cy="25" r="4" fill="#ffffff" class="chispa c3"/>
+    </g>
+  </svg>
+</div>
+
+      <p class="mensaje">
+        Hoy quería regalarte este pequeño detalle, porque eres alguien muy especial para mí.
+        Espero que este nuevo año de vida esté lleno de sonrisas, sueños cumplidos y momentos inolvidables.
+      </p>
+
+      <button id="btnCarta">Abrir mi mensaje 💌</button>
+    </div>
+
+    <div id="carta" class="carta oculto">
+      <div class="carta-contenido">
+        <h2>Para ti, Cielo 💜</h2>
+        <p>
+          Feliz cumpleaños, Cielo. Hoy celebras 19 años, y quiero que sepas que me siento muy afortunado de haberte conocido.
+          Eres una persona increíble, con una luz especial que hace más bonitos mis dias. Cada momento contigo es un regalo, y espero que este día esté lleno de alegría y amor.
+        </p>
+        <p>
+          Quiero que sigas siendo esa persona tan auténtica que logra sacar una sonrisa incluso en los días más simples.
+          Ojalá este sea solo uno de los muchos cumpleaños que podamos celebrar juntos. 
+        </p>
+        <p>
+          *Nota*: El día recién empieza, y no es el unico regalo de hoy. Aún queda algo mas y se que te va a encantar🙊​✨.
+        </p>
+        <p class="firma">Con mucho cariño, para ti 💖</p>
+      </div>
+    </div>
+
+    <audio id="musica" loop>
+      <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7f5f9c6f6b.mp3?filename=romantic-piano-ambient-110624.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

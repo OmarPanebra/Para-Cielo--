@@ -1,0 +1,355 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  overflow:hidden;
+  background:#120018;
+  color:white;
+}
+
+.pantalla{
+  display:none;
+  width:100%;
+  height:100vh;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  position:relative;
+}
+
+.pantalla.activa{
+  display:flex;
+}
+
+#inicio{
+  background:linear-gradient(135deg,#1a0026,#3b0a5a);
+}
+
+.contenido-inicio{
+  text-align:center;
+}
+
+.contenido-inicio h1{
+  font-size:3rem;
+  margin-bottom:10px;
+  color:#d9b3ff;
+}
+
+.contenido-inicio p{
+  font-size:1.2rem;
+  margin-bottom:20px;
+}
+
+button{
+  padding:14px 28px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#b57edc,#d9b3ff);
+  color:#2b0033;
+  font-size:1rem;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 0 15px rgba(217,179,255,0.5);
+}
+
+button:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 25px rgba(217,179,255,0.8);
+}
+
+#carga{
+  background:#1a0026;
+}
+
+.loader{
+  width:80px;
+  height:80px;
+  border:8px solid rgba(255,255,255,0.2);
+  border-top:8px solid #d9b3ff;
+  border-radius:50%;
+  animation:girar 1s linear infinite;
+  margin-bottom:20px;
+}
+
+@keyframes girar{
+  to{transform:rotate(360deg);}
+}
+
+#sorpresa{
+  background:radial-gradient(circle at top,#3b0a5a,#120018 70%);
+  overflow-y:auto;
+  padding:20px 10px;
+  justify-content:flex-start;
+}
+
+.estrellas{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(#d9b3ff 1px, transparent 1px);
+  background-size:50px 50px,80px 80px;
+  opacity:0.4;
+  animation:parpadeo 3s infinite alternate;
+}
+
+@keyframes parpadeo{
+  from{opacity:0.2;}
+  to{opacity:0.5;}
+}
+
+.contenido{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  max-width:500px;
+  width:100%;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.titulo{
+  font-size:2.2rem;
+  color:#f5d9ff;
+  margin-top:10px;
+  margin-bottom:5px;
+  text-shadow:0 0 15px rgba(217,179,255,0.8);
+}
+
+.edad{
+  font-size:1.2rem;
+  margin-bottom:15px;
+  color:#e6ccff;
+}
+
+/* --- ESTILOS Y ANIMACIÓN DEL RAMO SVG --- */
+
+.ramo-animado {
+  position: relative;
+  width: 320px;
+  height: 380px;
+  margin: 0 auto;
+  transform-origin: bottom center; /* La base se ancla abajo (sale del suelo) */
+}
+
+.svg-ramo {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.tallo {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: crecerTallo 1.5s ease-out forwards;
+}
+
+.t1 { animation-delay: 0.2s; }
+.t2 { animation-delay: 0.4s; }
+.t3 { animation-delay: 0.6s; }
+.t4 { animation-delay: 0.8s; }
+.t5 { animation-delay: 1.0s; }
+
+@keyframes crecerTallo {
+  to { stroke-dashoffset: 0; }
+}
+
+.hoja, .envoltorio, .lazo {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: aparecer 1s ease forwards;
+}
+
+.hoja { animation-delay: 1.2s; }
+.envoltorio, .lazo { animation-delay: 0.5s; }
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.flor {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: florecer 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.f1 { animation-delay: 1.4s; }
+.f2 { animation-delay: 1.7s; }
+.f3 { animation-delay: 2.0s; }
+.f4 { animation-delay: 1.8s; }
+.f5 { animation-delay: 1.5s; }
+
+@keyframes florecer {
+  0% {
+    opacity: 0;
+    transform: scale(0) translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.chispa {
+  opacity: 0;
+  animation: destello 1.5s infinite alternate ease-in-out 2.5s;
+}
+
+.c1 { animation-delay: 2.5s; }
+.c2 { animation-delay: 2.8s; }
+.c3 { animation-delay: 3.1s; }
+
+@keyframes destello {
+  from { opacity: 0.2; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1.4); }
+}
+
+.mensaje{
+  font-size:1rem;
+  line-height:1.6;
+  margin-top:10px;
+  margin-bottom:20px;
+  color:#f3e6ff;
+  padding:0 15px;
+}
+
+.globos{
+  position:absolute;
+  width:100%;
+  height:100%;
+  z-index:1;
+}
+
+.globo{
+  position:absolute;
+  width:60px;
+  height:80px;
+  border-radius:50%;
+  animation:flotar 6s ease-in-out infinite;
+}
+
+.globo::after{
+  content:'';
+  position:absolute;
+  width:2px;
+  height:40px;
+  background:white;
+  bottom:-40px;
+  left:50%;
+}
+
+.globo1{
+  background:#b57edc;
+  left:10%;
+  top:20%;
+}
+
+.globo2{
+  background:#d9b3ff;
+  right:15%;
+  top:15%;
+  animation-delay:2s;
+}
+
+.globo3{
+  background:#c99be6;
+  left:50%;
+  top:10%;
+  animation-delay:4s;
+}
+
+@keyframes flotar{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-20px);}
+}
+
+.carta{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.7);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+}
+
+.carta-contenido{
+  background:#fff5ff;
+  color:#4a004d;
+  padding:30px;
+  border-radius:20px;
+  max-width:400px;
+  text-align:center;
+  box-shadow:0 0 30px rgba(217,179,255,0.8);
+  animation:zoom 0.5s ease;
+}
+
+@keyframes zoom{
+  from{transform:scale(0.5); opacity:0;}
+  to{transform:scale(1); opacity:1;}
+}
+
+.carta-contenido h2{
+  margin-bottom:15px;
+  color:#7a1fa2;
+}
+
+.carta-contenido p{
+  margin-bottom:15px;
+  line-height:1.6;
+}
+
+.firma{
+  font-weight:bold;
+  color:#b57edc;
+}
+
+.oculto{
+  display:none;
+}
+
+/* --- RESPONSIVIDAD PARA PC BAJA Y CELULARES --- */
+
+@media (max-height: 800px) {
+  .titulo { font-size: 1.9rem; }
+  .edad { font-size: 1.1rem; margin-bottom: 10px; }
+  .mensaje { font-size: 0.95rem; margin-bottom: 15px; }
+  .ramo-animado {
+    transform: scale(0.85); /* Se escala manteniendo el origen abajo */
+  }
+}
+
+@media (max-width: 600px) {
+  .titulo { font-size: 1.7rem; }
+  .edad { font-size: 1rem; margin-bottom: 10px; }
+  .mensaje { font-size: 0.9rem; margin-bottom: 15px; }
+  .ramo-animado {
+    transform: scale(0.68); /* Se escala a celulares naciendo del suelo */
+  }
+  .carta-contenido {
+    width: 90%;
+    padding: 20px;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+}
